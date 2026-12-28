@@ -116,6 +116,7 @@ img { display: block; }
 /* Personagem secreto */
 .pessoas.sete { grid-template-columns: repeat(7, 1fr); } .turma.sete img { height: 17rem; }
 .estreia { animation: estreia .8s cubic-bezier(.2, 1.6, .4, 1); }
+.despedida { animation: despedida 1.5s ease-in forwards; }
 .segredo { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 30; overflow: hidden; background: #130a1c; box-shadow: 0 0 0 3rem #130a1c; color: #fff; animation: treme .5s linear 5; }
 .holofote { position: absolute; left: 50%; top: 50%; width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax; background: repeating-conic-gradient(#24123a 0 10deg, #130a1c 10deg 20deg); animation: gira 14s linear infinite; }
 .revelado .holofote { background: repeating-conic-gradient(var(--sol) 0 10deg, var(--sol2) 10deg 20deg); }
@@ -166,6 +167,7 @@ img { display: block; }
 @keyframes estoura { from { transform: scale(.6); } to { transform: scale(1); } }
 @keyframes entra { from { transform: translateY(100%); } to { transform: translateY(0); } }
 @keyframes clarao { from { opacity: 1; } to { opacity: 0; } }
+@keyframes despedida { 0%, 50% { transform: rotate(0); } 10%, 30% { transform: rotate(-7deg); } 20%, 40% { transform: rotate(7deg); } 60% { transform: translateX(-1.5rem); } 100% { transform: translateX(60rem) rotate(25deg); } }
 @keyframes estreia { from { transform: scale(0) rotate(-12deg); } to { transform: scale(1) rotate(0); } }
 @keyframes vergonha { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-7deg) scaleY(.95); } }
 

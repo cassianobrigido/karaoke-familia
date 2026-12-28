@@ -10,7 +10,7 @@
     { id: 'be', nome: 'Be', cor: '#2b7d2f' },
     { id: 'maria', nome: 'Maria', cor: '#7b3fc4' },
   ];
-  // Personagem secreto: segure W + A + D na tela "Quem vai cantar?". Para trocar o nome, mude só aqui.
+  // Personagem secreto: W + A + D na tela "Quem vai cantar?" faz entrar e sair. Para trocar o nome, mude só aqui.
   var SECRETO = { id: 'lenda', nome: 'Reinaldo', cor: '#3b4a5a' };
   PESSOAS.concat(SECRETO).forEach(function (p) { p.membros = [p]; });
   var app = document.getElementById('app');
@@ -37,7 +37,7 @@
   function norm(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
   // Quem compete é uma pessoa ("carol") ou uma dupla ("carol+be").
   function pessoa(id) {
-    var m = id.split('+').map(function (x) { return PESSOAS.filter(function (p) { return p.id === x; })[0]; });
+    var m = id.split('+').map(function (x) { return x === SECRETO.id ? SECRETO : PESSOAS.filter(function (p) { return p.id === x; })[0]; });
     return m.length === 1 ? m[0] : { id: id, membros: m, cor: m[0].cor, nome: m[0].nome + ' & ' + m[1].nome };
   }
   function ehDupla(p) { return p.membros.length > 1; }
@@ -127,6 +127,13 @@
   }
 
   // ---------- telas ----------
+  function tira(i) {
+    if (!preparo.duplas) { preparo.jogadores.splice(i, 1); return; }
+    preparo.jogadores[i] = null;
+    var ini = i - i % 2;
+    if (!preparo.jogadores[ini] && !preparo.jogadores[ini + 1]) preparo.jogadores.splice(ini, 2);
+  }
+
   var TELAS = {
     inicio: function () {
       var continua = jogo && jogo.fase !== 'fim';
@@ -156,12 +163,6 @@
         return null;
       }
       function cheios() { return preparo.jogadores.filter(Boolean); }
-      function tira(i) {
-        if (!preparo.duplas) { preparo.jogadores.splice(i, 1); return; }
-        preparo.jogadores[i] = null;
-        var ini = i - i % 2;
-        if (!preparo.jogadores[ini] && !preparo.jogadores[ini + 1]) preparo.jogadores.splice(ini, 2);
-      }
       function poe(id) {
         var vaga = preparo.jogadores.indexOf(null);
         if (vaga >= 0) preparo.jogadores[vaga] = id; else preparo.jogadores.push(id);
@@ -450,11 +451,12 @@
   // ---------- personagem secreto ----------
   var liberando = null, teclas = {};
   function libera() {
-    var novo = PESSOAS.indexOf(SECRETO) < 0, capa = document.createElement('div');
+    if (PESSOAS.indexOf(SECRETO) >= 0) { despede(); return; }
+    var capa = document.createElement('div');
     capa.className = 'segredo';
     capa.setAttribute('role', 'status');
     capa.innerHTML = '<div class="holofote"></div><p class="chamada">Personagem secreto...</p><div class="vulto"><img src="img/' + SECRETO.id + '.png?v=6" alt=""></div>' +
-      '<div class="faixa"><b>' + SECRETO.nome + '</b><span>' + (novo ? 'entrou para o karaokê!' : 'já está no karaokê!') + '</span></div><div class="clarao"></div>';
+      '<div class="faixa"><b>' + SECRETO.nome + '</b><span>entrou para o karaokê!</span></div><div class="clarao"></div>';
     document.body.appendChild(capa);
     var fecha = setTimeout(sai, 6600);
     liberando = { sai: sai, revelado: false };
@@ -465,7 +467,7 @@
       tela.style.zIndex = 31;
       som('vitoria'); festa(['🎉', '⭐', '🎤', '✨'], 110);
     }, 2600);
-    if (novo) { PESSOAS.push(SECRETO); gravar('segredo', true); }
+    PESSOAS.push(SECRETO); gravar('segredo', true);
     function sai() {
       clearTimeout(fecha); clearTimeout(revela);
       liberando = null; tela.style.zIndex = '';
@@ -475,6 +477,21 @@
       carta.classList.add('estreia'); carta.focus();
     }
     capa.onclick = function () { if (liberando && liberando.revelado) sai(); };
+  }
+  // Sai da seleção; as notas dele no ranking ficam guardadas para quando voltar.
+  function despede() {
+    var carta = el('[data-id="' + SECRETO.id + '"]');
+    liberando = { sai: function () {}, revelado: false };
+    carta.classList.add('despedida'); app.style.pointerEvents = 'none';
+    som('trombone');
+    setTimeout(function () {
+      liberando = null; app.style.pointerEvents = '';
+      PESSOAS.splice(PESSOAS.indexOf(SECRETO), 1); gravar('segredo', false);
+      var i = preparo.jogadores.indexOf(SECRETO.id);
+      if (i >= 0) tira(i);
+      abrir('preparo');
+      el('#dica').textContent = SECRETO.nome + ' saiu de fininho...';
+    }, 1500);
   }
   document.addEventListener('keyup', function (e) { delete teclas[e.keyCode]; });
   window.addEventListener('blur', function () { teclas = {}; });
