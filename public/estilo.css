@@ -136,7 +136,7 @@ img { display: block; }
 /* Duplas */
 .dupla { display: flex; align-items: flex-end; justify-content: center; }
 .dupla img:nth-child(2) { animation-delay: -.35s !important; }
-.modos { margin-top: .4rem; } .modos .bt { font-size: 1.4rem; padding: .45rem 1.3rem; }
+.modos { margin-top: .4rem; } .sorteio { margin-top: 0; } .modos .bt { font-size: 1.4rem; padding: .45rem 1.3rem; }
 .vez .dupla img { height: 16.5rem; }
 .show .dupla { margin-right: 2rem; } .show .dupla .boneco { height: 19rem; margin: 0; }
 .degrau .dupla img { height: 13rem; margin: 0; } .degrau.l1 .dupla img { height: 14rem; }

@@ -172,7 +172,7 @@
 
     preparo: function () {
       app.innerHTML = '<section class="tela"><h1 class="titulo">Quem vai cantar?</h1><p class="sub" id="dica" aria-live="polite"></p>' +
-        '<div class="fila modos"><button class="bt" data-m="">Individual</button><button class="bt" data-m="1">Duplas</button><button class="bt" id="sortear">Sortear duplas</button></div><div class="pessoas' + (PESSOAS.length > 6 ? ' sete' : '') + '">' +
+        '<div class="fila modos"><button class="bt" data-m="">Individual</button><button class="bt" data-m="1">Duplas</button></div><div class="fila modos sorteio"><button class="bt" id="sortear">Sortear duplas</button></div><div class="pessoas' + (PESSOAS.length > 6 ? ' sete' : '') + '">' +
         PESSOAS.map(function (p) { return '<button class="pessoa" data-id="' + p.id + '" style="--cor:' + p.cor + '">' + img(p) + '<b>' + p.nome + '</b><span></span></button>'; }).join('') +
         '</div><div class="fila"><strong id="por"></strong>' + [1, 2, 3, 5].map(function (n) { return '<button class="bt" data-r="' + n + '">' + n + '</button>'; }).join('') +
         '<button class="bt" id="volta">Voltar</button><button class="bt forte" id="vai">Começar!</button></div></section>';
