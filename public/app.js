@@ -13,6 +13,8 @@
   // Personagem secreto: W + A + D na tela "Quem vai cantar?" faz entrar e sair. Para trocar o nome, mude só aqui.
   var SECRETO = { id: 'lenda', nome: 'Reinaldo', cor: '#3b4a5a' };
   PESSOAS.concat(SECRETO).forEach(function (p) { p.membros = [p]; });
+  // Casais: quando cantam juntos em dupla, ganham animação e bônus (a nota nunca passa de 100).
+  var CASAIS = [['carol', 'cassiano'], ['be', 'maria'], ['nando', 'joceli']], BONUS_CASAL = 10;
   var app = document.getElementById('app');
   var catalogo = [], genero = 'Todas', busca = '', online = null, avisoBusca = '';
   var telaAtual = 'inicio', limpar = [];
@@ -41,10 +43,16 @@
     return m.length === 1 ? m[0] : { id: id, membros: m, cor: m[0].cor, nome: m[0].nome + ' & ' + m[1].nome };
   }
   function ehDupla(p) { return p.membros.length > 1; }
+  function ehCasal(p) {
+    return ehDupla(p) && CASAIS.some(function (c) { return p.membros.every(function (x) { return c.indexOf(x.id) >= 0; }); });
+  }
+  function coracao(classe) {
+    return '<svg class="coracao ' + (classe || '') + '" viewBox="0 0 100 92" aria-hidden="true"><path d="M50 85C18 62 7 46 7 29 7 14 18 6 29 6c10 0 17 6 21 14C54 12 61 6 71 6c11 0 22 8 22 23 0 17-11 33-43 56Z" fill="#f0372b" stroke="#1d1420" stroke-width="7" stroke-linejoin="round"/><path d="M22 30c0-6 4-9 8-10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>';
+  }
   function agora(p) { return (ehDupla(p) ? 'Agora são ' : 'Agora é ') + p.nome; }
   function img(p, classe) {
     var h = p.membros.map(function (x) { return '<img class="boneco ' + (classe || '') + '" src="img/' + x.id + '.png?v=6" alt="' + x.nome + '">'; }).join('');
-    return ehDupla(p) && !classe ? '<div class="dupla">' + h + '</div>' : h;
+    return ehDupla(p) && !classe ? '<div class="dupla' + (ehCasal(p) ? ' casal">' + h + coracao() : '">' + h) + '</div>' : h;
   }
   // Onde fica a boca em cada desenho (em pixels da imagem) e a cor da pele que cobre a boca original.
   var BOCAS = {
@@ -57,14 +65,14 @@
   };
   BOCAS.lenda = { w: 404, h: 752, x: 202, y: 388, px: 68, py: 17, rx: 41, ry: 27, desce: 7, pele: '#eaa983' };
   function cantores(p) {
-    return '<div class="cantores' + (ehDupla(p) ? ' par' : '') + '">' + p.membros.map(function (x) {
+    return '<div class="cantores' + (ehDupla(p) ? ' par' : '') + (ehCasal(p) ? ' casal' : '') + '">' + p.membros.map(function (x) {
       var b = BOCAS[x.id];
       return '<div class="cantor"><img src="img/' + x.id + '.png?v=6" alt="' + x.nome + '"><svg viewBox="0 0 ' + b.w + ' ' + b.h + '" aria-hidden="true"><g transform="translate(' + b.x + ' ' + b.y + ')">' +
         '<rect x="' + -b.px + '" y="' + -b.py + '" width="' + b.px * 2 + '" height="' + b.py * 2 + '" rx="' + Math.min(b.py, 14) + '" fill="' + b.pele + '"/>' +
         '<g transform="translate(0 ' + b.desce + ')"><g class="boca"><ellipse rx="' + b.rx + '" ry="' + b.ry + '" fill="#5a1018" stroke="#1a1214" stroke-width="6"/>' +
         '<ellipse cy="' + b.ry * .5 + '" rx="' + b.rx * .6 + '" ry="' + b.ry * .36 + '" fill="#f0626c"/>' +
         '<path d="M' + -b.rx * .68 + ' ' + -b.ry * .55 + 'Q0 ' + -b.ry * 1.05 + ' ' + b.rx * .68 + ' ' + -b.ry * .55 + 'Q0 ' + -b.ry * .3 + ' ' + -b.rx * .68 + ' ' + -b.ry * .55 + 'Z" fill="#fff"/></g></g></g></svg></div>';
-    }).join('') + '</div>';
+    }).join('') + (ehCasal(p) ? coracao('voa') + coracao('voa') + coracao('voa') : '') + '</div>';
   }
   function cara(p) { return p.membros.map(function (x) { return '<i class="cara" style="--cor:' + x.cor + ';background-image:url(img/' + x.id + '.png?v=6)"></i>'; }).join(''); }
   function sorteia(lista) { return lista[Math.floor(Math.random() * lista.length)]; }
@@ -104,11 +112,13 @@
 
   function darNota() {
     var p = vezDe(jogo.notas.length), nota = Math.floor(Math.random() * 101);
+    var bonus = ehCasal(p) ? Math.min(BONUS_CASAL, 100 - nota) : 0;
+    nota += bonus;
     var grupo = nota < 20 ? 'pessimo' : nota < 50 ? 'ruim' : nota < 80 ? 'bom' : 'otimo';
     var frases = (ehDupla(p) ? window.FRASES_DUPLA : window.FRASES)[grupo];
     var usadas = jogo.notas.map(function (n) { return n.frase; });
     var novas = frases.filter(function (f) { return usadas.indexOf(f) < 0; });
-    jogo.notas.push({ quem: p.id, nota: nota, musica: jogo.musica.titulo, frase: sorteia(novas.length ? novas : frases) });
+    jogo.notas.push({ quem: p.id, nota: nota, bonus: bonus, musica: jogo.musica.titulo, frase: sorteia(novas.length ? novas : frases) });
     jogo.fase = 'nota';
 
     // Em dupla, a nota e a vitória contam no ranking de cada um.
@@ -168,6 +178,12 @@
         if (vaga >= 0) preparo.jogadores[vaga] = id; else preparo.jogadores.push(id);
         som('plim');
       }
+      function parDe(i) {
+        var a = preparo.jogadores[i - i % 2], b = preparo.jogadores[i - i % 2 + 1];
+        return preparo.duplas && a && b ? pessoa(a + '+' + b) : null;
+      }
+      function temCasal() { return preparo.jogadores.some(function (_, i) { var d = parDe(i); return d && ehCasal(d); }); }
+      function comemora() { if (temCasal()) { som('amor'); festa(AMOR, 45); } }
       function pinta() {
         app.querySelectorAll('.pessoa').forEach(function (b) {
           var i = preparo.jogadores.indexOf(b.dataset.id);
@@ -175,6 +191,8 @@
           b.style.setProperty('--cor', pessoa(preparo.duplas && i >= 0 ? par : b.dataset.id).cor);
           b.classList.toggle('sim', i >= 0);
           b.setAttribute('aria-pressed', i >= 0);
+          var d = i >= 0 && parDe(i), casal = !!d && ehCasal(d), c = b.querySelector('.coracao');
+          if (casal && !c) b.insertAdjacentHTML('beforeend', coracao()); else if (!casal && c) c.remove();
           b.querySelector('span').textContent = i < 0 ? 'Fora' : preparo.duplas ? 'Dupla ' + (Math.floor(i / 2) + 1) : 'Canta em ' + (i + 1) + 'º';
         });
         app.querySelectorAll('[data-r]').forEach(function (b) { b.classList.toggle('ligado', +b.dataset.r === preparo.rodadas); });
@@ -183,7 +201,7 @@
         el('#por').textContent = preparo.duplas ? 'Músicas por dupla' : 'Músicas por pessoa';
         var so = sozinho();
         el('#vai').disabled = !preparo.jogadores.length || !!so;
-        el('#dica').textContent = preparo.duplas ? (so ? 'Escolha quem vai cantar com ' + pessoa(so).nome + '.' : preparo.jogadores.length === 2 ? 'Forme mais uma dupla para virar competição!' : 'Escolha de dois em dois: cada par vira uma dupla.') : preparo.jogadores.length === 1 ? 'Chame mais alguém para virar competição!' : 'Escolha os participantes na ordem em que vão cantar.';
+        el('#dica').textContent = preparo.duplas ? (so ? 'Escolha quem vai cantar com ' + pessoa(so).nome + '.' : preparo.jogadores.length === 2 ? 'Forme mais uma dupla para virar competição!' : temCasal() ? 'Casal na disputa: +' + BONUS_CASAL + ' pontos em cada música!' : 'Escolha de dois em dois: cada par vira uma dupla. Casal ganha bônus!') : preparo.jogadores.length === 1 ? 'Chame mais alguém para virar competição!' : 'Escolha os participantes na ordem em que vão cantar.';
         gravar('preparo', preparo);
       }
       app.querySelectorAll('.pessoa').forEach(function (b) {
@@ -191,16 +209,18 @@
           var i = preparo.jogadores.indexOf(b.dataset.id);
           if (i >= 0) tira(i); else poe(b.dataset.id);
           pinta();
+          var d = i < 0 && parDe(preparo.jogadores.indexOf(b.dataset.id));
+          if (d && ehCasal(d)) apresentaCasal(d);
         };
       });
       app.querySelectorAll('[data-r]').forEach(function (b) { b.onclick = function () { preparo.rodadas = +b.dataset.r; pinta(); }; });
-      app.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { preparo.duplas = !!b.dataset.m; preparo.jogadores = cheios(); pinta(); }; });
+      app.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { preparo.duplas = !!b.dataset.m; preparo.jogadores = cheios(); pinta(); comemora(); }; });
       ao('#sortear', function () {
         var l = cheios();
         if (l.length < 4) l = PESSOAS.map(function (p) { return p.id; });
         for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; }
         if (l.length % 2 && l.length === PESSOAS.length) l.pop(); // todos escolhidos e número ímpar: um descansa
-        preparo.jogadores = l; som('plim'); pinta();
+        preparo.jogadores = l; som('plim'); pinta(); comemora();
       });
       ao('#volta', function () { abrir('inicio'); });
       ao('#vai', function () {
@@ -220,7 +240,7 @@
       var generos = ['Todas'];
       catalogo.forEach(function (m) { if (generos.indexOf(m.genero) < 0) generos.push(m.genero); });
       app.innerHTML = '<section class="tela escolha"><aside class="vez" style="--cor:' + p.cor + '"><div class="display">' + agora(p) + '!</div>' + img(p) +
-        '<p>Rodada ' + rodada + ' de ' + jogo.rodadas + '</p><button class="bt" id="sair">Sair</button></aside>' +
+        '<p>Rodada ' + rodada + ' de ' + jogo.rodadas + (ehCasal(p) ? '<br>Bônus de casal: +' + BONUS_CASAL : '') + '</p><button class="bt" id="sair">Sair</button></aside>' +
         '<div class="acervo"><div class="topo"><input class="busca" type="search" placeholder="Buscar música ou artista" aria-label="Buscar música ou artista">' +
         (window.CHAVE_YOUTUBE ? '<button class="bt" id="yt" style="margin-right:1.2rem">Buscar no YouTube</button>' : '') +
         '<button class="bt" id="pdf" title="Baixar a lista de músicas em PDF">Lista em PDF</button><button class="bt forte" id="sorte" data-foco>Me surpreenda</button></div><div class="chips">' +
@@ -352,6 +372,19 @@
       var giro = setInterval(function () {
         if (Date.now() - inicio < dura) { numero.textContent = Math.floor(Math.random() * 101); return; }
         clearInterval(giro);
+        if (!n.bonus) { revela(); return; }
+        // Casal: primeiro a nota dos jurados, depois o bônus entra ponto a ponto.
+        var antes = n.nota - n.bonus;
+        numero.textContent = antes;
+        el('.frase').textContent = 'Esperem! Tem bônus de casal...';
+        depois(function () {
+          numero.insertAdjacentHTML('afterend', '<div class="bonus">' + coracao() + '<b>+' + n.bonus + '</b></div>');
+          som('amor'); festa(AMOR, 60);
+          for (var k = 1; k <= n.bonus; k++) (function (k) { depois(function () { numero.textContent = antes + k; }, 500 + k * 90); })(k);
+          depois(revela, 1100 + n.bonus * 90);
+        }, 1100);
+      }, 70);
+      function revela() {
         var bom = n.nota >= 50;
         numero.textContent = n.nota;
         el('.show').classList.add(bom ? 'feliz' : 'triste');
@@ -363,7 +396,7 @@
         b.disabled = false;
         b.textContent = ultimo ? 'Ver resultado final' : agora(vezDe(jogo.notas.length));
         b.focus();
-      }, 70);
+      }
       limpar.push(function () { clearInterval(giro); });
       ao('#seg', function () { abrir(ultimo ? 'fim' : 'musica'); });
     },
@@ -429,6 +462,7 @@
       ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
       if (ctx.state === 'suspended') ctx.resume();
       if (qual === 'plim') nota(880, 0, .2, 'triangle', .2);
+      if (qual === 'amor') [523, 659, 784, 988, 1175, 1568].forEach(function (f, k) { nota(f, k * .11, .5, 'sine', .16); });
       if (qual === 'tambor') for (var i = 0; i < 42; i++) nota(110, i * .06, .06, 'triangle', .08 + i * .006, 60);
       if (qual === 'vitoria') [523, 659, 784, 1047, 784, 1047].forEach(function (f, k) { nota(f, k * .13, k === 5 ? .8 : .2, 'square', .1); });
       if (qual === 'trombone') [311, 294, 277, 262].forEach(function (f, k) { nota(f, k * .38, k === 3 ? 1.1 : .36, 'sawtooth', .12, k === 3 ? 220 : f - 6); });
@@ -436,7 +470,7 @@
   }
 
   // ---------- chuva de emojis ----------
-  var tela = document.getElementById('festa'), pincel = tela.getContext('2d'), pecas = [], rodando = false;
+  var tela = document.getElementById('festa'), pincel = tela.getContext('2d'), pecas = [], rodando = false, AMOR = ['❤️', '💕', '💖'];
   function festa(simbolos, qtd) {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     tela.width = innerWidth; tela.height = innerHeight;
@@ -446,7 +480,6 @@
   function quadro() {
     pincel.clearRect(0, 0, tela.width, tela.height);
     pecas = pecas.filter(function (p) { return p.y < tela.height + 60; });
-    if (telaAtual !== 'nota' && telaAtual !== 'fim' && !liberando) pecas = [];
     pecas.forEach(function (p) {
       p.y += p.v; p.g += .04;
       pincel.save(); pincel.translate(p.x + Math.sin(p.g) * 20, p.y); pincel.rotate(Math.sin(p.g) * .5);
@@ -484,6 +517,24 @@
       carta.classList.add('estreia'); carta.focus();
     }
     capa.onclick = function () { if (liberando && liberando.revelado) sai(); };
+  }
+  // Os dois entram correndo, se encontram e o coração estoura. OK, Voltar ou clique pulam.
+  function apresentaCasal(p) {
+    var capa = document.createElement('div');
+    capa.className = 'segredo revelado amor';
+    capa.setAttribute('role', 'status');
+    capa.innerHTML = '<div class="holofote"></div><div class="encontro">' + p.membros.map(function (x) { return '<div><img src="img/' + x.id + '.png?v=6" alt=""></div>'; }).join('') + coracao() + '</div>' +
+      '<div class="faixa"><b>' + p.nome + '</b><span>Casal ganha +' + BONUS_CASAL + ' por música!</span></div>';
+    document.body.appendChild(capa);
+    var chuva = setTimeout(function () { tela.style.zIndex = 31; som('amor'); festa(AMOR, 80); }, 800);
+    var fecha = setTimeout(sai, 4200);
+    liberando = { sai: sai, revelado: true };
+    function sai() {
+      clearTimeout(chuva); clearTimeout(fecha);
+      liberando = null; pecas = []; tela.style.zIndex = '';
+      capa.remove();
+    }
+    capa.onclick = sai;
   }
   // Sai da seleção; as notas dele no ranking ficam guardadas para quando voltar.
   function despede() {

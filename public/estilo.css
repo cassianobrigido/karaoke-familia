@@ -144,6 +144,28 @@ img { display: block; }
 .cara + .cara { margin-left: -2.2rem; }
 .linha .nm { flex: 1; min-width: 0; line-height: 1.1; margin-right: .5rem; }
 
+/* Casais */
+.coracao { display: block; width: 4.4rem; height: 4rem; animation: bate .8s ease-in-out infinite; }
+.dupla.casal { position: relative; }
+.dupla.casal .coracao { position: absolute; left: 50%; top: -3.2rem; margin-left: -2.2rem; }
+.dupla.casal img:nth-child(1), .cantando .casal .cantor:nth-child(1), .cantando.casal .cantor:nth-child(1), .encontro div:nth-child(1) img { animation: namoraA 1.4s ease-in-out infinite !important; transform-origin: bottom; }
+.dupla.casal img:nth-child(2), .cantando .casal .cantor:nth-child(2), .cantando.casal .cantor:nth-child(2), .encontro div:nth-child(2) img { animation: namoraB 1.4s ease-in-out infinite !important; transform-origin: bottom; }
+.pessoa .coracao { position: absolute; right: -.9rem; top: -1.4rem; }
+.cantores .voa { position: absolute; left: 50%; bottom: 14rem; margin-left: -1.5rem; width: 3rem; height: 2.8rem; opacity: 0; visibility: hidden; animation: none; }
+.cantando .voa { visibility: visible; animation: voa 3.6s ease-out infinite; }
+.cantando .voa:nth-of-type(2) { margin-left: -5.5rem; animation-delay: 1.2s; } .cantando .voa:nth-of-type(3) { margin-left: 2.5rem; animation-delay: 2.4s; }
+.placar { position: relative; }
+.bonus { position: absolute; right: -3rem; top: -4rem; width: 13rem; height: 12rem; z-index: 2; animation: estreia .7s cubic-bezier(.2, 1.6, .4, 1); }
+.bonus .coracao { width: 100%; height: 100%; }
+.bonus path + path { display: none; }
+.bonus b { position: absolute; left: 0; right: 0; top: 3.2rem; text-align: center; font: 400 3.6rem/1 'Chango', sans-serif; color: #fff; }
+.amor { animation: none; background: #d92f6b; box-shadow: 0 0 0 3rem #d92f6b; }
+.amor .holofote { background: repeating-conic-gradient(#f0628f 0 10deg, #e24a7c 10deg 20deg); }
+.encontro { position: absolute; left: 0; right: 0; bottom: 11rem; display: flex; justify-content: center; align-items: flex-end; }
+.encontro img { height: 30rem; }
+.encontro div:nth-child(1) { animation: chegaA .9s cubic-bezier(.3, .7, .3, 1); } .encontro div:nth-child(2) { animation: chegaB .9s cubic-bezier(.3, .7, .3, 1); }
+.encontro .coracao { position: absolute; left: 50%; top: -9.5rem; width: 12rem; height: 11rem; margin-left: -6rem; animation: brota .7s .8s cubic-bezier(.2, 1.7, .4, 1) backwards, bate .8s 1.5s ease-in-out infinite; }
+
 /* Final e ranking */
 .podio { display: flex; justify-content: center; align-items: flex-end; flex: 1; margin-top: 1rem; }
 .degrau { width: 19rem; margin: 0 .5rem; text-align: center; }
@@ -170,6 +192,13 @@ img { display: block; }
 @keyframes clarao { from { opacity: 1; } to { opacity: 0; } }
 @keyframes despedida { 0%, 50% { transform: rotate(0); } 10%, 30% { transform: rotate(-7deg); } 20%, 40% { transform: rotate(7deg); } 60% { transform: translateX(-1.5rem); } 100% { transform: translateX(60rem) rotate(25deg); } }
 @keyframes estreia { from { transform: scale(0) rotate(-12deg); } to { transform: scale(1) rotate(0); } }
+@keyframes bate { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.16); } }
+@keyframes brota { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes namoraA { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(5deg) translateX(.4rem); } }
+@keyframes namoraB { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-5deg) translateX(-.4rem); } }
+@keyframes chegaA { from { transform: translateX(-65rem); } to { transform: translateX(0); } }
+@keyframes chegaB { from { transform: translateX(65rem); } to { transform: translateX(0); } }
+@keyframes voa { 0% { transform: translateY(0) scale(.4); opacity: 0; } 20% { opacity: 1; } 50% { transform: translateY(-9rem) translateX(1rem) scale(1); } 100% { transform: translateY(-20rem) translateX(-1rem) scale(1.1); opacity: 0; } }
 @keyframes vergonha { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-7deg) scaleY(.95); } }
 
 @media (max-width: 800px) {
@@ -184,6 +213,7 @@ img { display: block; }
   .barra { height: auto; flex-wrap: wrap; padding: 12px; } .barra .info { flex-basis: 100%; } .barra .bt { margin: 6px 6px 0 0; } .cantores { display: none; } .tv { padding-left: 0; }
   .nota { height: auto; flex-direction: column; } .show { flex-direction: column; } .show .boneco { height: 200px; margin: 0 0 12px; } .placar, .tabela { width: 100%; margin-left: 0; }
   .vez .dupla img { height: 90px; } .show .dupla .boneco { height: 150px; } .degrau .dupla img, .degrau.l1 .dupla img { height: 80px; }
+  .bonus { right: 0; } .encontro img { height: 200px; } .faixa { flex-direction: column; } .faixa b { margin: 0; font-size: 26px; } .faixa span { font-size: 16px; }
   .tabela { margin-top: 20px; } .podio { flex-wrap: wrap; } .degrau { width: 30%; margin: 0; } .degrau img, .degrau.l1 img { height: 130px; } .resto { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
