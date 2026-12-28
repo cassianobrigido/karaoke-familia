@@ -1,0 +1,12 @@
+# Karaokê da Família
+
+Site estático (HTML, CSS e JS), sem backend. Tudo que vai ao ar está em `public/`.
+
+- **Usar em casa:** dê dois cliques em `iniciar.bat` (precisa de Python) e abra na TV o endereço `http://IP-do-computador:8090`.
+- **Usar sem o computador ligado:** publique a pasta `public/` em qualquer hospedagem estática.
+- Abrir o `index.html` direto do disco não funciona: o YouTube exige um endereço http.
+- **Pontuações e ranking** ficam no `localStorage` do navegador usado. Limpar os dados do navegador ou trocar de aparelho zera tudo.
+- **Frases:** `public/frases.js`.
+- **Mais músicas:** edite a `LISTA` em `scripts/gerar-catalogo.js` e rode `node scripts/gerar-catalogo.js`.
+- **Busca livre no YouTube (opcional):** coloque uma chave da YouTube Data API v3 em `public/config.js`.
+- **Controle remoto:** setas, OK e Voltar.
