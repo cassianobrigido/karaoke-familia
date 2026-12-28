@@ -257,7 +257,7 @@
       medir(); window.addEventListener('resize', medir);
       function vigia() {
         clearTimeout(espera); tocou = false; st('Carregando...');
-        espera = setTimeout(function () { if (!tocou) st('Não começou? Aperte "Tocar" ou clique no vídeo.'); }, 7000);
+        espera = setTimeout(function () { if (!tocou) st('Se for anúncio, a música já vem. Se travou, aperte "Tocar".'); }, 7000);
       }
       function proxima() {
         jogo.versao = (jogo.versao + 1) % m.videos.length; gravar('jogo', jogo);
