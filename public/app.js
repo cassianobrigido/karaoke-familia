@@ -223,7 +223,7 @@
         '<p>Rodada ' + rodada + ' de ' + jogo.rodadas + '</p><button class="bt" id="sair">Sair</button></aside>' +
         '<div class="acervo"><div class="topo"><input class="busca" type="search" placeholder="Buscar música ou artista" aria-label="Buscar música ou artista">' +
         (window.CHAVE_YOUTUBE ? '<button class="bt" id="yt" style="margin-right:1.2rem">Buscar no YouTube</button>' : '') +
-        '<button class="bt forte" id="sorte" data-foco>Me surpreenda</button></div><div class="chips">' +
+        '<button class="bt" id="pdf" title="Baixar a lista de músicas em PDF">Lista em PDF</button><button class="bt forte" id="sorte" data-foco>Me surpreenda</button></div><div class="chips">' +
         generos.map(function (g) { return '<button class="chip" data-g="' + esc(g) + '">' + esc(g) + '</button>'; }).join('') + '</div><div class="lista"></div></div></section>';
 
       function visiveis() {
@@ -248,6 +248,13 @@
       app.querySelectorAll('.chip').forEach(function (c) { c.onclick = function () { genero = c.dataset.g; busca = ''; online = null; avisoBusca = ''; el('.busca').value = ''; lista(); }; });
       ao('#sair', function () { abrir('inicio'); });
       ao('#sorte', function () { var v = visiveis(); if (!v.length) v = catalogo; if (v.length) cantar(sorteia(v)); });
+      ao('#pdf', function () {
+        var b = this, a = document.createElement('a');
+        a.href = 'musicas-karaoke.pdf'; a.download = 'musicas-karaoke.pdf';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        b.textContent = 'Baixando...';
+        depois(function () { b.textContent = 'Lista em PDF'; }, 2500);
+      });
       ao('#yt', function () {
         if (!busca.trim()) return el('.busca').focus();
         online = []; avisoBusca = 'Buscando no YouTube...'; lista();

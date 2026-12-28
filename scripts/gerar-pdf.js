@@ -1,4 +1,4 @@
-// Gera musicas-karaoke.pdf com todas as músicas do catálogo (usa o Chrome instalado).
+// Gera public/musicas-karaoke.pdf com todas as músicas do catálogo (usa o Chrome instalado).
 // Uso: node scripts/gerar-pdf.js
 const fs = require('fs'), os = require('os'), path = require('path');
 const { execFileSync } = require('child_process');
@@ -52,7 +52,7 @@ p{height:8.8mm;padding:.5mm 1mm 0;border-bottom:.25mm solid #e3d6ae;line-height:
 ${paginas.map((c, i) => `<section class="pg lista"><div class="topo">Karaokê da Família<span>Página ${i + 1} de ${paginas.length}</span></div><div class="cols">${c.map((x, k) => `<div class="col">${x.join('')}${i === paginas.length - 1 && ((k === 1 && !x.length) || (sobra > 60 && x === colunas[colunas.length - 1])) ? `<div class="tchau"><div class="turma">${turma.map((n) => `<img src="${img(n)}">`).join('')}</div><div>Agora é a<br>sua vez!</div></div>` : ''}</div>`).join('')}</div></section>`).join('')}</body></html>`;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'karaoke-'));
 fs.writeFileSync(path.join(tmp, 'lista.html'), html);
-const saida = path.join(raiz, 'musicas-karaoke.pdf');
+const saida = path.join(raiz, 'public/musicas-karaoke.pdf');
 execFileSync(chrome, ['--headless=new', '--disable-gpu', '--allow-file-access-from-files', '--no-pdf-header-footer', '--virtual-time-budget=8000', '--user-data-dir=' + path.join(tmp, 'perfil'), '--print-to-pdf=' + saida, pathToFileURL(path.join(tmp, 'lista.html')).href], { stdio: 'ignore', timeout: 60000 });
 try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* o Chrome ainda pode estar soltando os arquivos */ }
 console.log(saida, musicas.length + ' músicas', paginas.length + 1 + ' páginas');

@@ -41,4 +41,5 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   const saida = musicas.map((m) => ({ ...m, videos: m.videos || achadas.get(chave(m)) || (antigas.get(chave(m)) || {}).videos })).filter((m) => m.videos);
   fs.writeFileSync(ARQUIVO, JSON.stringify(saida, null, 1));
   console.log('Total:', saida.length, 'de', musicas.length);
+  require('./gerar-pdf.js'); // o PDF do site acompanha o catálogo
 })();

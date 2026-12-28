@@ -8,6 +8,6 @@ Site estático (HTML, CSS e JS), sem backend. Tudo que vai ao ar está em `publi
 - **Pontuações e ranking** ficam no `localStorage` do navegador usado. Limpar os dados do navegador ou trocar de aparelho zera tudo.
 - **Frases:** `public/frases.js`.
 - **Mais músicas:** edite a `LISTA` em `scripts/gerar-catalogo.js` e rode `node scripts/gerar-catalogo.js`.
-- **Lista em PDF:** rode `node scripts/gerar-pdf.js` depois de mudar o catálogo; ele refaz o `musicas-karaoke.pdf`.
+- **Lista em PDF:** botão "Lista em PDF" na tela de músicas. O arquivo `public/musicas-karaoke.pdf` é refeito junto com o catálogo; para refazer só ele, rode `node scripts/gerar-pdf.js`.
 - **Busca livre no YouTube (opcional):** coloque uma chave da YouTube Data API v3 em `public/config.js`.
 - **Controle remoto:** setas, OK e Voltar.
