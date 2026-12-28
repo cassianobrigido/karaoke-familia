@@ -11,7 +11,7 @@
     { id: 'maria', nome: 'Maria', cor: '#7b3fc4' },
   ];
   // Personagem secreto: segure W + A + D na tela "Quem vai cantar?". Para trocar o nome, mude só aqui.
-  var SECRETO = { id: 'lenda', nome: 'Lenda', cor: '#3f7d5c' };
+  var SECRETO = { id: 'lenda', nome: 'Reinaldo', cor: '#3b4a5a' };
   PESSOAS.concat(SECRETO).forEach(function (p) { p.membros = [p]; });
   var app = document.getElementById('app');
   var catalogo = [], genero = 'Todas', busca = '', online = null, avisoBusca = '';
@@ -43,7 +43,7 @@
   function ehDupla(p) { return p.membros.length > 1; }
   function agora(p) { return (ehDupla(p) ? 'Agora são ' : 'Agora é ') + p.nome; }
   function img(p, classe) {
-    var h = p.membros.map(function (x) { return '<img class="boneco ' + (classe || '') + '" src="img/' + x.id + '.png" alt="' + x.nome + '">'; }).join('');
+    var h = p.membros.map(function (x) { return '<img class="boneco ' + (classe || '') + '" src="img/' + x.id + '.png?v=6" alt="' + x.nome + '">'; }).join('');
     return ehDupla(p) && !classe ? '<div class="dupla">' + h + '</div>' : h;
   }
   // Onde fica a boca em cada desenho (em pixels da imagem) e a cor da pele que cobre a boca original.
@@ -55,18 +55,18 @@
     be: { w: 418, h: 746, x: 209, y: 390, px: 62, py: 10, rx: 37, ry: 22, desce: 8, pele: '#f1ba91' },
     maria: { w: 414, h: 646, x: 195, y: 330, px: 46, py: 14, rx: 31, ry: 23, desce: 3, pele: '#f2c49a' },
   };
-  BOCAS.lenda = { w: 441, h: 740, x: 237, y: 379, px: 74, py: 14, rx: 41, ry: 27, desce: 7, pele: '#f0b592' };
+  BOCAS.lenda = { w: 404, h: 752, x: 202, y: 388, px: 68, py: 17, rx: 41, ry: 27, desce: 7, pele: '#eaa983' };
   function cantores(p) {
     return '<div class="cantores' + (ehDupla(p) ? ' par' : '') + '">' + p.membros.map(function (x) {
       var b = BOCAS[x.id];
-      return '<div class="cantor"><img src="img/' + x.id + '.png" alt="' + x.nome + '"><svg viewBox="0 0 ' + b.w + ' ' + b.h + '" aria-hidden="true"><g transform="translate(' + b.x + ' ' + b.y + ')">' +
+      return '<div class="cantor"><img src="img/' + x.id + '.png?v=6" alt="' + x.nome + '"><svg viewBox="0 0 ' + b.w + ' ' + b.h + '" aria-hidden="true"><g transform="translate(' + b.x + ' ' + b.y + ')">' +
         '<rect x="' + -b.px + '" y="' + -b.py + '" width="' + b.px * 2 + '" height="' + b.py * 2 + '" rx="' + Math.min(b.py, 14) + '" fill="' + b.pele + '"/>' +
         '<g transform="translate(0 ' + b.desce + ')"><g class="boca"><ellipse rx="' + b.rx + '" ry="' + b.ry + '" fill="#5a1018" stroke="#1a1214" stroke-width="6"/>' +
         '<ellipse cy="' + b.ry * .5 + '" rx="' + b.rx * .6 + '" ry="' + b.ry * .36 + '" fill="#f0626c"/>' +
         '<path d="M' + -b.rx * .68 + ' ' + -b.ry * .55 + 'Q0 ' + -b.ry * 1.05 + ' ' + b.rx * .68 + ' ' + -b.ry * .55 + 'Q0 ' + -b.ry * .3 + ' ' + -b.rx * .68 + ' ' + -b.ry * .55 + 'Z" fill="#fff"/></g></g></g></svg></div>';
     }).join('') + '</div>';
   }
-  function cara(p) { return p.membros.map(function (x) { return '<i class="cara" style="--cor:' + x.cor + ';background-image:url(img/' + x.id + '.png)"></i>'; }).join(''); }
+  function cara(p) { return p.membros.map(function (x) { return '<i class="cara" style="--cor:' + x.cor + ';background-image:url(img/' + x.id + '.png?v=6)"></i>'; }).join(''); }
   function sorteia(lista) { return lista[Math.floor(Math.random() * lista.length)]; }
   function depois(fn, ms) { var t = setTimeout(fn, ms); limpar.push(function () { clearTimeout(t); }); }
   function el(seletor) { return app.querySelector(seletor); }
@@ -453,7 +453,7 @@
     var novo = PESSOAS.indexOf(SECRETO) < 0, capa = document.createElement('div');
     capa.className = 'segredo';
     capa.setAttribute('role', 'status');
-    capa.innerHTML = '<div class="holofote"></div><p class="chamada">Personagem secreto...</p><div class="vulto"><img src="img/' + SECRETO.id + '.png" alt=""></div>' +
+    capa.innerHTML = '<div class="holofote"></div><p class="chamada">Personagem secreto...</p><div class="vulto"><img src="img/' + SECRETO.id + '.png?v=6" alt=""></div>' +
       '<div class="faixa"><b>' + SECRETO.nome + '</b><span>' + (novo ? 'entrou para o karaokê!' : 'já está no karaokê!') + '</span></div><div class="clarao"></div>';
     document.body.appendChild(capa);
     var fecha = setTimeout(sai, 6600);
