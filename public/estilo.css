@@ -75,15 +75,25 @@ img { display: block; }
 /* Palco */
 .palco { height: 100vh; display: flex; flex-direction: column; position: relative; overflow: hidden;
   background: repeating-linear-gradient(90deg, var(--cortina) 0 1.6rem, var(--cortina2) 1.6rem 3.2rem); }
-.tv { flex: 1; min-height: 0; display: flex; justify-content: center; }
+.tv { flex: 1; min-height: 0; display: flex; justify-content: center; padding-left: 19.6rem; }
 .tv .video { background: #000; border: solid var(--tinta); border-width: 0 .4rem; }
 .tv iframe { width: 100%; height: 100%; border: 0; display: block; }
-.barra { height: 10rem; background: var(--sol); border-top: .4rem solid var(--tinta); display: flex; align-items: center; padding: 0 2rem 0 11.5rem; }
+.barra { height: 10rem; background: var(--sol); border-top: .4rem solid var(--tinta); display: flex; align-items: center; padding: 0 2rem 0 20.6rem; }
 .barra .info { flex: 1; min-width: 0; margin-right: 1rem; }
 .barra .info b { font: 400 1.9rem/1.15 'Chango', sans-serif; display: block; }
 .barra .info span { display: block; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .barra .bt { font-size: 1.35rem; padding: .6rem 1.1rem; margin-left: 1.3rem; white-space: nowrap; }
-.cantor { position: absolute; left: .8rem; bottom: .8rem; height: 15rem; animation: danca 1s ease-in-out infinite; transform-origin: bottom; }
+.cantores { position: absolute; left: .4rem; bottom: .8rem; width: 18.8rem; display: flex; justify-content: center; align-items: flex-end; }
+.cantor { position: relative; height: 22rem; transform-origin: bottom; filter: drop-shadow(0 .5rem 0 rgba(29,20,32,.25)); }
+.cantor img { height: 100%; }
+.cantor svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; visibility: hidden; }
+.par .cantor { height: 14rem; margin: 0 -.3rem; }
+/* Só dança e mexe a boca enquanto a música toca. */
+.cantando .cantor { animation: danca 1s ease-in-out infinite; }
+.cantando .cantor + .cantor { animation-delay: -.5s; }
+.cantando svg { visibility: visible; }
+.cantando .boca { animation: canta 1.5s ease-in-out infinite; }
+.cantando .cantor + .cantor .boca { animation-duration: 1.8s; animation-delay: -.6s; }
 
 /* Nota */
 .nota { height: 100vh; flex-direction: row; align-items: center; padding: 2rem 3.5rem; }
@@ -109,7 +119,6 @@ img { display: block; }
 .modos { margin-top: .4rem; } .modos .bt { font-size: 1.4rem; padding: .45rem 1.3rem; }
 .vez .dupla img { height: 16.5rem; }
 .show .dupla { margin-right: 2rem; } .show .dupla .boneco { height: 19rem; margin: 0; }
-.cantor + .cantor { left: auto; right: .3rem; bottom: 10rem; height: 13rem; }
 .degrau .dupla img { height: 13rem; margin: 0; } .degrau.l1 .dupla img { height: 14rem; }
 .dupla + .bloco b { font-size: 1.45rem; }
 .cara + .cara { margin-left: -2.2rem; }
@@ -133,6 +142,7 @@ img { display: block; }
 @keyframes pisca { 50% { opacity: .35; } }
 @keyframes pula { from { transform: scaleY(.98); } to { transform: translateY(-.7rem) scaleY(1.02); } }
 @keyframes danca { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-.6rem); } }
+@keyframes canta { 0%, 100% { transform: scale(1, .2); } 14% { transform: scale(.9, 1); } 28% { transform: scale(1.1, .4); } 42% { transform: scale(.65, .85); } 56% { transform: scale(.95, .25); } 70% { transform: scale(1.05, 1.05); } 85% { transform: scale(.75, .55); } }
 @keyframes vergonha { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-7deg) scaleY(.95); } }
 
 @media (max-width: 800px) {
@@ -143,7 +153,7 @@ img { display: block; }
   .escolha { flex-direction: column; } .vez { width: 100%; padding: 12px; border-right: 0; } .vez img { height: 90px; } .vez p { margin: 4px; }
   .acervo { padding: 14px 16px 0; min-height: 0; } .lista { grid-template-columns: 1fr 1fr; }
   .topo { flex-wrap: wrap; } .busca { flex-basis: 100%; margin: 0 0 10px; }
-  .barra { height: auto; flex-wrap: wrap; padding: 12px; } .barra .info { flex-basis: 100%; } .barra .bt { margin: 6px 6px 0 0; } .cantor { display: none; }
+  .barra { height: auto; flex-wrap: wrap; padding: 12px; } .barra .info { flex-basis: 100%; } .barra .bt { margin: 6px 6px 0 0; } .cantores { display: none; } .tv { padding-left: 0; }
   .nota { height: auto; flex-direction: column; } .show { flex-direction: column; } .show .boneco { height: 200px; margin: 0 0 12px; } .placar, .tabela { width: 100%; margin-left: 0; }
   .vez .dupla img { height: 90px; } .show .dupla .boneco { height: 150px; } .degrau .dupla img, .degrau.l1 .dupla img { height: 80px; }
   .tabela { margin-top: 20px; } .podio { flex-wrap: wrap; } .degrau { width: 30%; margin: 0; } .degrau img, .degrau.l1 img { height: 130px; } .resto { width: 100%; }

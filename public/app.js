@@ -43,6 +43,25 @@
     var h = p.membros.map(function (x) { return '<img class="boneco ' + (classe || '') + '" src="img/' + x.id + '.png" alt="' + x.nome + '">'; }).join('');
     return ehDupla(p) && !classe ? '<div class="dupla">' + h + '</div>' : h;
   }
+  // Onde fica a boca em cada desenho (em pixels da imagem) e a cor da pele que cobre a boca original.
+  var BOCAS = {
+    carol: { w: 474, h: 688, x: 250, y: 366, px: 60, py: 29, rx: 39, ry: 30, desce: 2, pele: '#fcd0aa' },
+    cassiano: { w: 420, h: 766, x: 210, y: 400, px: 62, py: 12, rx: 38, ry: 22, desce: 7, pele: '#facfba' },
+    nando: { w: 436, h: 750, x: 217, y: 368, px: 70, py: 15, rx: 41, ry: 28, desce: 6, pele: '#f8b89b' },
+    joceli: { w: 458, h: 708, x: 228, y: 373, px: 65, py: 30, rx: 42, ry: 31, desce: 2, pele: '#f4bb93' },
+    be: { w: 418, h: 746, x: 209, y: 390, px: 62, py: 10, rx: 37, ry: 22, desce: 8, pele: '#f1ba91' },
+    maria: { w: 414, h: 646, x: 195, y: 330, px: 46, py: 14, rx: 31, ry: 23, desce: 3, pele: '#f2c49a' },
+  };
+  function cantores(p) {
+    return '<div class="cantores' + (ehDupla(p) ? ' par' : '') + '">' + p.membros.map(function (x) {
+      var b = BOCAS[x.id];
+      return '<div class="cantor"><img src="img/' + x.id + '.png" alt="' + x.nome + '"><svg viewBox="0 0 ' + b.w + ' ' + b.h + '" aria-hidden="true"><g transform="translate(' + b.x + ' ' + b.y + ')">' +
+        '<rect x="' + -b.px + '" y="' + -b.py + '" width="' + b.px * 2 + '" height="' + b.py * 2 + '" rx="' + Math.min(b.py, 14) + '" fill="' + b.pele + '"/>' +
+        '<g transform="translate(0 ' + b.desce + ')"><g class="boca"><ellipse rx="' + b.rx + '" ry="' + b.ry + '" fill="#5a1018" stroke="#1a1214" stroke-width="6"/>' +
+        '<ellipse cy="' + b.ry * .5 + '" rx="' + b.rx * .6 + '" ry="' + b.ry * .36 + '" fill="#f0626c"/>' +
+        '<path d="M' + -b.rx * .68 + ' ' + -b.ry * .55 + 'Q0 ' + -b.ry * 1.05 + ' ' + b.rx * .68 + ' ' + -b.ry * .55 + 'Q0 ' + -b.ry * .3 + ' ' + -b.rx * .68 + ' ' + -b.ry * .55 + 'Z" fill="#fff"/></g></g></g></svg></div>';
+    }).join('') + '</div>';
+  }
   function cara(p) { return p.membros.map(function (x) { return '<i class="cara" style="--cor:' + x.cor + ';background-image:url(img/' + x.id + '.png)"></i>'; }).join(''); }
   function sorteia(lista) { return lista[Math.floor(Math.random() * lista.length)]; }
   function depois(fn, ms) { var t = setTimeout(fn, ms); limpar.push(function () { clearTimeout(t); }); }
@@ -243,7 +262,7 @@
 
     palco: function () {
       var p = vezDe(jogo.notas.length), m = jogo.musica, player = null, tocou = false, fim = false, falhas = 0, espera;
-      app.innerHTML = '<section class="palco"><div class="tv"><div class="video"><div id="player"></div></div></div>' + img(p, 'cantor') +
+      app.innerHTML = '<section class="palco"><div class="tv"><div class="video"><div id="player"></div></div></div>' + cantores(p) +
         '<div class="barra"><div class="info"><b>' + p.nome + '</b><span>' + esc(m.titulo) + '</span><span id="st">Carregando...</span></div>' +
         '<button class="bt" id="pausa">Pausar</button><button class="bt" id="zero">Recomeçar</button>' +
         (m.videos.length > 1 ? '<button class="bt" id="outra">Outra versão</button>' : '') +
@@ -251,7 +270,8 @@
       function st(t) { var e = el('#st'); if (e) e.textContent = t; }
       function medir() {
         var tv = el('.tv'), v = el('.video'); if (!tv) return;
-        var larg = Math.min(tv.clientWidth, tv.clientHeight * 16 / 9);
+        var livre = tv.clientWidth - parseFloat(getComputedStyle(tv).paddingLeft);
+        var larg = Math.min(livre, tv.clientHeight * 16 / 9);
         v.style.width = larg + 'px'; v.style.height = larg * 9 / 16 + 'px';
       }
       medir(); window.addEventListener('resize', medir);
@@ -285,6 +305,7 @@
               if (fim) return;
               if (e.data === 1) { tocou = true; falhas = 0; st('Solta a voz!'); }
               if (e.data === 2) st('Pausado');
+              el('.cantores').classList.toggle('cantando', e.data === 1);
               el('#pausa').textContent = e.data === 1 || e.data === 3 ? 'Pausar' : 'Tocar';
               if (e.data === 0) termina();
             },
