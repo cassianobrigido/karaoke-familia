@@ -17,7 +17,7 @@
   var CASAIS = [['carol', 'cassiano'], ['be', 'maria'], ['nando', 'joceli']], BONUS_CASAL = 10;
   var app = document.getElementById('app');
   var catalogo = [], genero = 'Todas', busca = '', online = null, avisoBusca = '';
-  var telaAtual = 'inicio', limpar = [];
+  var telaAtual = 'inicio', limpar = [], vindoDoInicio = false;
 
   // ---------- memória ----------
   var memoria = {};
@@ -153,7 +153,7 @@
         '<button class="bt ' + (continua ? '' : 'forte') + '" id="nova">Nova competição</button><button class="bt" id="rank">Ranking da família</button></div></section>';
       if (!continua) el('#nova').setAttribute('data-foco', '');
       ao('#cont', function () { abrir(jogo.fase === 'nota' ? 'nota' : 'musica'); });
-      ao('#nova', function () { abrir('preparo'); });
+      ao('#nova', function () { vindoDoInicio = true; abrir('preparo'); });
       ao('#rank', function () { abrir('ranking'); });
     },
 
@@ -182,8 +182,10 @@
         var a = preparo.jogadores[i - i % 2], b = preparo.jogadores[i - i % 2 + 1];
         return preparo.duplas && a && b ? pessoa(a + '+' + b) : null;
       }
-      function temCasal() { return preparo.jogadores.some(function (_, i) { var d = parDe(i); return d && ehCasal(d); }); }
-      function comemora() { if (temCasal()) { som('amor'); festa(AMOR, 45); } }
+      function casais() {
+        return preparo.jogadores.map(function (_, i) { return i % 2 ? null : parDe(i); }).filter(function (d) { return d && ehCasal(d); });
+      }
+      function comemora() { var c = casais(); if (c.length) apresentaCasais(c); }
       function pinta() {
         app.querySelectorAll('.pessoa').forEach(function (b) {
           var i = preparo.jogadores.indexOf(b.dataset.id);
@@ -201,7 +203,7 @@
         el('#por').textContent = preparo.duplas ? 'Músicas por dupla' : 'Músicas por pessoa';
         var so = sozinho();
         el('#vai').disabled = !preparo.jogadores.length || !!so;
-        el('#dica').textContent = preparo.duplas ? (so ? 'Escolha quem vai cantar com ' + pessoa(so).nome + '.' : preparo.jogadores.length === 2 ? 'Forme mais uma dupla para virar competição!' : temCasal() ? 'Casal na disputa: +' + BONUS_CASAL + ' pontos em cada música!' : 'Escolha de dois em dois: cada par vira uma dupla. Casal ganha bônus!') : preparo.jogadores.length === 1 ? 'Chame mais alguém para virar competição!' : 'Escolha os participantes na ordem em que vão cantar.';
+        el('#dica').textContent = preparo.duplas ? (so ? 'Escolha quem vai cantar com ' + pessoa(so).nome + '.' : preparo.jogadores.length === 2 ? 'Forme mais uma dupla para virar competição!' : casais().length ? 'Casal na disputa: +' + BONUS_CASAL + ' pontos em cada música!' : 'Escolha de dois em dois: cada par vira uma dupla. Casal ganha bônus!') : preparo.jogadores.length === 1 ? 'Chame mais alguém para virar competição!' : 'Escolha os participantes na ordem em que vão cantar.';
         gravar('preparo', preparo);
       }
       app.querySelectorAll('.pessoa').forEach(function (b) {
@@ -210,7 +212,7 @@
           if (i >= 0) tira(i); else poe(b.dataset.id);
           pinta();
           var d = i < 0 && parDe(preparo.jogadores.indexOf(b.dataset.id));
-          if (d && ehCasal(d)) apresentaCasal(d);
+          if (d && ehCasal(d)) apresentaCasais([d]);
         };
       });
       app.querySelectorAll('[data-r]').forEach(function (b) { b.onclick = function () { preparo.rodadas = +b.dataset.r; pinta(); }; });
@@ -231,6 +233,7 @@
         abrir('musica');
       });
       pinta();
+      if (vindoDoInicio) { vindoDoInicio = false; comemora(); } // casal que ficou escolhido da última vez
     },
 
     musica: function () {
@@ -519,12 +522,14 @@
     capa.onclick = function () { if (liberando && liberando.revelado) sai(); };
   }
   // Os dois entram correndo, se encontram e o coração estoura. OK, Voltar ou clique pulam.
-  function apresentaCasal(p) {
+  function apresentaCasais(lista) {
     var capa = document.createElement('div');
     capa.className = 'segredo revelado amor';
     capa.setAttribute('role', 'status');
-    capa.innerHTML = '<div class="holofote"></div><div class="encontro">' + p.membros.map(function (x) { return '<div><img src="img/' + x.id + '.png?v=6" alt=""></div>'; }).join('') + coracao() + '</div>' +
-      '<div class="faixa"><b>' + p.nome + '</b><span>Casal ganha +' + BONUS_CASAL + ' por música!</span></div>';
+    capa.innerHTML = '<div class="holofote"></div><div class="encontro' + (lista.length > 1 ? ' varios' : '') + '">' + lista.map(function (p) {
+      return '<section>' + p.membros.map(function (x) { return '<div><img src="img/' + x.id + '.png?v=6" alt=""></div>'; }).join('') + coracao() + '</section>';
+    }).join('') + '</div>' +
+      '<div class="faixa"><b>' + (lista.length > 1 ? lista.length + ' casais!' : lista[0].nome) + '</b><span>' + (lista.length > 1 ? 'Cada um' : 'Casal') + ' ganha +' + BONUS_CASAL + ' por música!</span></div>';
     document.body.appendChild(capa);
     var chuva = setTimeout(function () { tela.style.zIndex = 31; som('amor'); festa(AMOR, 80); }, 800);
     var fecha = setTimeout(sai, 4200);
