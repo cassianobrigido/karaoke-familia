@@ -17,7 +17,7 @@
   var CASAIS = [['carol', 'cassiano'], ['be', 'maria'], ['nando', 'joceli']], BONUS_CASAL = 10;
   var app = document.getElementById('app');
   var catalogo = [], genero = 'Todas', busca = '', online = null, avisoBusca = '';
-  var telaAtual = 'inicio', limpar = [], vindoDoInicio = false;
+  var telaAtual = 'inicio', limpar = [];
 
   // ---------- memória ----------
   var memoria = {};
@@ -28,6 +28,11 @@
   function gravar(chave, valor) {
     memoria[chave] = valor;
     try { localStorage.setItem('karaoke:' + chave, JSON.stringify(valor)); } catch (e) { /* navegador sem armazenamento */ }
+  }
+  // Volta ao estado de fábrica: some com a competição, o ranking, os escolhidos e o personagem secreto.
+  function reinicia() {
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('karaoke:') === 0) localStorage.removeItem(k); }); } catch (e) { /* navegador sem armazenamento */ }
+    location.reload();
   }
   var jogo = ler('jogo', null);      // competição em andamento
   var ranking = ler('ranking', {});  // histórico por pessoa
@@ -150,10 +155,18 @@
       app.innerHTML = '<section class="tela inicio"><div class="letreiro"><h1>Karaokê <small>da Família</small></h1></div>' +
         '<div class="turma' + (PESSOAS.length > 6 ? ' sete' : '') + '">' + PESSOAS.map(function (p) { return img(p); }).join('') + '</div>' +
         '<div class="fila">' + (continua ? '<button class="bt forte" id="cont" data-foco>Continuar competição</button>' : '') +
-        '<button class="bt ' + (continua ? '' : 'forte') + '" id="nova">Nova competição</button><button class="bt" id="rank">Ranking da família</button></div></section>';
+        '<button class="bt ' + (continua ? '' : 'forte') + '" id="nova">Nova competição</button><button class="bt" id="rank">Ranking da família</button><button class="bt" id="reiniciar">Reiniciar tudo</button></div></section>';
       if (!continua) el('#nova').setAttribute('data-foco', '');
       ao('#cont', function () { abrir(jogo.fase === 'nota' ? 'nota' : 'musica'); });
-      ao('#nova', function () { vindoDoInicio = true; abrir('preparo'); });
+      // Toda competição nova começa em Individual, com as mesmas pessoas da última vez.
+      ao('#nova', function () { preparo.duplas = false; preparo.jogadores = preparo.jogadores.filter(Boolean); abrir('preparo'); });
+      var certeza = false;
+      ao('#reiniciar', function () {
+        var b = this;
+        if (certeza) { reinicia(); return; }
+        certeza = true; b.textContent = 'Apagar tudo mesmo?';
+        depois(function () { certeza = false; b.textContent = 'Reiniciar tudo'; }, 5000);
+      });
       ao('#rank', function () { abrir('ranking'); });
     },
 
@@ -233,7 +246,6 @@
         abrir('musica');
       });
       pinta();
-      if (vindoDoInicio) { vindoDoInicio = false; comemora(); } // casal que ficou escolhido da última vez
     },
 
     musica: function () {
