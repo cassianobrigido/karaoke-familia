@@ -113,6 +113,24 @@ img { display: block; }
 .cara { width: 4rem; height: 4rem; border-radius: 50%; border: .2rem solid var(--tinta); background: var(--cor) no-repeat center 8%; background-size: 105%; margin-right: .9rem; flex-shrink: 0; }
 .linha .pts { margin-left: auto; font-family: 'Chango', sans-serif; font-weight: 400; }
 
+/* Personagem secreto */
+.pessoas.sete { grid-template-columns: repeat(7, 1fr); } .turma.sete img { height: 17rem; }
+.estreia { animation: estreia .8s cubic-bezier(.2, 1.6, .4, 1); }
+.segredo { position: fixed; left: 0; top: 0; width: 100%; height: 100%; z-index: 30; overflow: hidden; background: #130a1c; box-shadow: 0 0 0 3rem #130a1c; color: #fff; animation: treme .5s linear 5; }
+.holofote { position: absolute; left: 50%; top: 50%; width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax; background: repeating-conic-gradient(#24123a 0 10deg, #130a1c 10deg 20deg); animation: gira 14s linear infinite; }
+.revelado .holofote { background: repeating-conic-gradient(var(--sol) 0 10deg, var(--sol2) 10deg 20deg); }
+.chamada { position: absolute; left: 0; right: 0; top: 5rem; text-align: center; font: 400 3.4rem/1.1 'Chango', sans-serif; animation: pisca .5s steps(2) infinite; }
+.revelado .chamada { display: none; }
+.vulto { position: absolute; left: 0; right: 0; bottom: 11rem; text-align: center; animation: sobe 2.5s cubic-bezier(.2, .8, .3, 1); }
+.vulto img { height: 32rem; margin: 0 auto; filter: brightness(0) drop-shadow(0 0 1rem #ffc91f); }
+.revelado .vulto { animation: estoura .7s cubic-bezier(.2, 1.7, .4, 1); }
+.revelado .vulto img { filter: drop-shadow(0 .6rem 0 rgba(29,20,32,.3)); animation: danca 1s ease-in-out infinite; transform-origin: bottom; }
+.faixa { position: absolute; left: 0; right: 0; bottom: 0; height: 11rem; background: var(--tomate); border-top: .5rem solid var(--tinta); display: flex; align-items: center; justify-content: center; visibility: hidden; }
+.faixa b { font: 400 4.6rem/1 'Chango', sans-serif; text-shadow: .3rem .3rem 0 var(--tinta); margin-right: 1.6rem; } .faixa span { font-weight: 800; font-size: 2.6rem; }
+.revelado .faixa { visibility: visible; animation: entra .6s cubic-bezier(.2, 1.4, .4, 1); }
+.clarao { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #fff; opacity: 0; pointer-events: none; }
+.revelado .clarao { animation: clarao .9s ease-out; }
+
 /* Duplas */
 .dupla { display: flex; align-items: flex-end; justify-content: center; }
 .dupla img:nth-child(2) { animation-delay: -.35s !important; }
@@ -143,13 +161,19 @@ img { display: block; }
 @keyframes pula { from { transform: scaleY(.98); } to { transform: translateY(-.7rem) scaleY(1.02); } }
 @keyframes danca { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-.6rem); } }
 @keyframes canta { 0%, 100% { transform: scale(1, .2); } 14% { transform: scale(.9, 1); } 28% { transform: scale(1.1, .4); } 42% { transform: scale(.65, .85); } 56% { transform: scale(.95, .25); } 70% { transform: scale(1.05, 1.05); } 85% { transform: scale(.75, .55); } }
+@keyframes treme { 0%, 100% { transform: translate(0); } 25% { transform: translate(-.5rem, .3rem); } 50% { transform: translate(.5rem, -.3rem); } 75% { transform: translate(-.3rem, -.4rem); } }
+@keyframes sobe { from { transform: translateY(45rem); } to { transform: translateY(0); } }
+@keyframes estoura { from { transform: scale(.6); } to { transform: scale(1); } }
+@keyframes entra { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes clarao { from { opacity: 1; } to { opacity: 0; } }
+@keyframes estreia { from { transform: scale(0) rotate(-12deg); } to { transform: scale(1) rotate(0); } }
 @keyframes vergonha { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-7deg) scaleY(.95); } }
 
 @media (max-width: 800px) {
   .tela { padding: 20px 16px; }
   .letreiro { padding: 20px 28px; } .letreiro h1 { font-size: 34px; } .letreiro h1 small { font-size: 20px; }
   .turma { flex-wrap: wrap; } .turma img { height: 130px; }
-  .pessoas { grid-template-columns: repeat(3, 1fr); } .pessoa img { height: 110px; }
+  .pessoas, .pessoas.sete { grid-template-columns: repeat(3, 1fr); } .pessoa img { height: 110px; }
   .escolha { flex-direction: column; } .vez { width: 100%; padding: 12px; border-right: 0; } .vez img { height: 90px; } .vez p { margin: 4px; }
   .acervo { padding: 14px 16px 0; min-height: 0; } .lista { grid-template-columns: 1fr 1fr; }
   .topo { flex-wrap: wrap; } .busca { flex-basis: 100%; margin: 0 0 10px; }

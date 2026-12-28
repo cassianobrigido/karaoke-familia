@@ -10,7 +10,9 @@
     { id: 'be', nome: 'Be', cor: '#2b7d2f' },
     { id: 'maria', nome: 'Maria', cor: '#7b3fc4' },
   ];
-  PESSOAS.forEach(function (p) { p.membros = [p]; });
+  // Personagem secreto: segure W + A + D na tela "Quem vai cantar?". Para trocar o nome, mude só aqui.
+  var SECRETO = { id: 'lenda', nome: 'Lenda', cor: '#3f7d5c' };
+  PESSOAS.concat(SECRETO).forEach(function (p) { p.membros = [p]; });
   var app = document.getElementById('app');
   var catalogo = [], genero = 'Todas', busca = '', online = null, avisoBusca = '';
   var telaAtual = 'inicio', limpar = [];
@@ -27,6 +29,7 @@
   }
   var jogo = ler('jogo', null);      // competição em andamento
   var ranking = ler('ranking', {});  // histórico por pessoa
+  if (ler('segredo', false)) PESSOAS.push(SECRETO);
   var preparo = ler('preparo', { jogadores: [], rodadas: 2 });
 
   // ---------- utilidades ----------
@@ -52,6 +55,7 @@
     be: { w: 418, h: 746, x: 209, y: 390, px: 62, py: 10, rx: 37, ry: 22, desce: 8, pele: '#f1ba91' },
     maria: { w: 414, h: 646, x: 195, y: 330, px: 46, py: 14, rx: 31, ry: 23, desce: 3, pele: '#f2c49a' },
   };
+  BOCAS.lenda = { w: 441, h: 740, x: 237, y: 379, px: 74, py: 14, rx: 41, ry: 27, desce: 7, pele: '#f0b592' };
   function cantores(p) {
     return '<div class="cantores' + (ehDupla(p) ? ' par' : '') + '">' + p.membros.map(function (x) {
       var b = BOCAS[x.id];
@@ -127,7 +131,7 @@
     inicio: function () {
       var continua = jogo && jogo.fase !== 'fim';
       app.innerHTML = '<section class="tela inicio"><div class="letreiro"><h1>Karaokê <small>da Família</small></h1></div>' +
-        '<div class="turma">' + PESSOAS.map(function (p) { return img(p); }).join('') + '</div>' +
+        '<div class="turma' + (PESSOAS.length > 6 ? ' sete' : '') + '">' + PESSOAS.map(function (p) { return img(p); }).join('') + '</div>' +
         '<div class="fila">' + (continua ? '<button class="bt forte" id="cont" data-foco>Continuar competição</button>' : '') +
         '<button class="bt ' + (continua ? '' : 'forte') + '" id="nova">Nova competição</button><button class="bt" id="rank">Ranking da família</button></div></section>';
       if (!continua) el('#nova').setAttribute('data-foco', '');
@@ -138,7 +142,7 @@
 
     preparo: function () {
       app.innerHTML = '<section class="tela"><h1 class="titulo">Quem vai cantar?</h1><p class="sub" id="dica" aria-live="polite"></p>' +
-        '<div class="fila modos"><button class="bt" data-m="">Individual</button><button class="bt" data-m="1">Duplas</button><button class="bt" id="sortear">Sortear duplas</button></div><div class="pessoas">' +
+        '<div class="fila modos"><button class="bt" data-m="">Individual</button><button class="bt" data-m="1">Duplas</button><button class="bt" id="sortear">Sortear duplas</button></div><div class="pessoas' + (PESSOAS.length > 6 ? ' sete' : '') + '">' +
         PESSOAS.map(function (p) { return '<button class="pessoa" data-id="' + p.id + '" style="--cor:' + p.cor + '">' + img(p) + '<b>' + p.nome + '</b><span></span></button>'; }).join('') +
         '</div><div class="fila"><strong id="por"></strong>' + [1, 2, 3, 5].map(function (n) { return '<button class="bt" data-r="' + n + '">' + n + '</button>'; }).join('') +
         '<button class="bt" id="volta">Voltar</button><button class="bt forte" id="vai">Começar!</button></div></section>';
@@ -194,6 +198,7 @@
         var l = cheios();
         if (l.length < 4) l = PESSOAS.map(function (p) { return p.id; });
         for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; }
+        if (l.length % 2 && l.length === PESSOAS.length) l.pop(); // todos escolhidos e número ímpar: um descansa
         preparo.jogadores = l; som('plim'); pinta();
       });
       ao('#volta', function () { abrir('inicio'); });
@@ -298,7 +303,8 @@
         if (fim) return;
         player = new window.YT.Player('player', {
           width: '100%', height: '100%', videoId: m.videos[jogo.versao],
-          playerVars: { autoplay: 1, rel: 0, playsinline: 1, iv_load_policy: 3, hl: 'pt', origin: location.origin },
+          // cc_load_policy liga a legenda nas músicas cujo vídeo não traz a letra.
+          playerVars: Object.assign({ autoplay: 1, rel: 0, playsinline: 1, iv_load_policy: 3, hl: 'pt', origin: location.origin }, m.legenda ? { cc_load_policy: 1, cc_lang_pref: 'pt' } : {}),
           events: {
             onReady: function (e) { if (!fim) e.target.playVideo(); },
             onStateChange: function (e) {
@@ -432,7 +438,7 @@
   function quadro() {
     pincel.clearRect(0, 0, tela.width, tela.height);
     pecas = pecas.filter(function (p) { return p.y < tela.height + 60; });
-    if (telaAtual !== 'nota' && telaAtual !== 'fim') pecas = [];
+    if (telaAtual !== 'nota' && telaAtual !== 'fim' && !liberando) pecas = [];
     pecas.forEach(function (p) {
       p.y += p.v; p.g += .04;
       pincel.save(); pincel.translate(p.x + Math.sin(p.g) * 20, p.y); pincel.rotate(Math.sin(p.g) * .5);
@@ -441,9 +447,48 @@
     if (pecas.length) requestAnimationFrame(quadro); else rodando = false;
   }
 
+  // ---------- personagem secreto ----------
+  var liberando = null, teclas = {};
+  function libera() {
+    var novo = PESSOAS.indexOf(SECRETO) < 0, capa = document.createElement('div');
+    capa.className = 'segredo';
+    capa.setAttribute('role', 'status');
+    capa.innerHTML = '<div class="holofote"></div><p class="chamada">Personagem secreto...</p><div class="vulto"><img src="img/' + SECRETO.id + '.png" alt=""></div>' +
+      '<div class="faixa"><b>' + SECRETO.nome + '</b><span>' + (novo ? 'entrou para o karaokê!' : 'já está no karaokê!') + '</span></div><div class="clarao"></div>';
+    document.body.appendChild(capa);
+    var fecha = setTimeout(sai, 6600);
+    liberando = { sai: sai, revelado: false };
+    som('tambor');
+    var revela = setTimeout(function () {
+      liberando.revelado = true;
+      capa.classList.add('revelado');
+      tela.style.zIndex = 31;
+      som('vitoria'); festa(['🎉', '⭐', '🎤', '✨'], 110);
+    }, 2600);
+    if (novo) { PESSOAS.push(SECRETO); gravar('segredo', true); }
+    function sai() {
+      clearTimeout(fecha); clearTimeout(revela);
+      liberando = null; tela.style.zIndex = '';
+      capa.remove();
+      abrir('preparo');
+      var carta = el('[data-id="' + SECRETO.id + '"]');
+      carta.classList.add('estreia'); carta.focus();
+    }
+    capa.onclick = function () { if (liberando && liberando.revelado) sai(); };
+  }
+  document.addEventListener('keyup', function (e) { delete teclas[e.keyCode]; });
+  window.addEventListener('blur', function () { teclas = {}; });
+
   // ---------- controle remoto ----------
   var DIR = { 37: [-1, 0], 38: [0, -1], 39: [1, 0], 40: [0, 1] };
   document.addEventListener('keydown', function (e) {
+    teclas[e.keyCode] = true;
+    if (liberando) {
+      e.preventDefault();
+      if (liberando.revelado && !e.repeat && (e.keyCode === 13 || e.keyCode === 27 || e.keyCode === 32)) liberando.sai();
+      return;
+    }
+    if (telaAtual === 'preparo' && teclas[87] && teclas[65] && teclas[68]) { teclas = {}; libera(); return; }
     var a = document.activeElement, digitando = a && a.tagName === 'INPUT';
     // Voltar: Samsung 10009, LG 461, teclado Esc/Backspace
     if (e.keyCode === 10009 || e.keyCode === 461 || e.keyCode === 27 || (e.keyCode === 8 && !digitando)) {
@@ -472,6 +517,6 @@
   // ---------- partida ----------
   function escala() { document.documentElement.style.fontSize = Math.max(innerWidth <= 800 ? 11 : 7, Math.min(innerWidth / 100, innerHeight / 56.25)) + 'px'; }
   escala(); window.addEventListener('resize', escala);
-  fetch('catalogo.json').then(function (r) { return r.json(); }).then(function (c) { catalogo = c; }).catch(function () { /* a tela de músicas avisa */ })
+  fetch('catalogo.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (c) { catalogo = c; }).catch(function () { /* a tela de músicas avisa */ })
     .then(function () { abrir('inicio'); });
 })();

@@ -47,4 +47,15 @@ async function searchKaraoke(query, limit = 12) {
   return list.slice(0, limit);
 }
 
-module.exports = { searchKaraoke };
+const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, '');
+
+// Fica só com vídeos cujo título bate com a música; os que costumam vir sem letra vão para o fim.
+function escolher(titulo, videos, max = 4) {
+  const nome = norm(titulo);
+  const palavras = nome.split(' ').filter((w) => w.length > 2 || nome.length < 10);
+  const semLetra = (v) => /- topic$|instrumental/i.test(v.channel) || /instrumental oficial|vers[aã]o pagode/i.test(v.title);
+  const certos = videos.filter((v) => { const t = norm(v.title); return palavras.every((w) => t.includes(w)); });
+  return [...certos.filter((v) => !semLetra(v)), ...certos.filter(semLetra)].slice(0, max).map((v) => v.id);
+}
+
+module.exports = { searchKaraoke, escolher };
