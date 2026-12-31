@@ -8,7 +8,7 @@ const musicas = JSON.parse(fs.readFileSync(path.join(raiz, 'public/catalogo.json
 const chrome = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find((p) => fs.existsSync(p));
 if (!chrome) throw new Error('Chrome ou Edge não encontrado.');
 
-const CORES = { Sertanejo: '#c94a00', 'Rock e pop BR': '#1f63d6', 'Pra dançar': '#d92f6b', 'Clássicos BR': '#7b3fc4', Pagode: '#0b7f8c', Reggae: '#2b7d2f', Forró: '#b3141d', Internacionais: '#1d1420' };
+const CORES = { Sertanejo: '#c94a00', 'Rock e pop BR': '#1f63d6', 'Pra dançar': '#d92f6b', 'Clássicos BR': '#7b3fc4', Pagode: '#0b7f8c', Reggae: '#2b7d2f', Forró: '#b3141d' };
 const esc = (s) => s.replace(/[&<>]/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const img = (n) => pathToFileURL(path.join(raiz, 'public/img', n + '.png')).href;
 const turma = ['carol', 'cassiano', 'nando', 'joceli', 'be', 'maria'];
