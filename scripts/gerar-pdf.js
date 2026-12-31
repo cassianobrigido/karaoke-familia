@@ -15,7 +15,7 @@ const turma = ['carol', 'cassiano', 'nando', 'joceli', 'be', 'maria'];
 
 const generos = [...new Set(musicas.map((m) => m.genero))].map((g) => ({ g, l: musicas.filter((m) => m.genero === g).sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt')) }));
 // Distribui em colunas (medidas em mm), sem deixar título de estilo sozinho no pé da coluna.
-const ALTURA = 251, TITULO = 15, LINHA = 8.8;
+const ALTURA = 262, TITULO = 15, LINHA = 8.6;
 const colunas = [[]]; let usado = 0;
 const nova = () => { colunas.push([]); usado = 0; };
 for (const { g, l } of generos) {
@@ -43,13 +43,13 @@ h1{font:400 50pt/1 Chango;}h1 small{display:block;font-size:26pt;color:#ffe58a;m
 .lista{background:#fff7e0;padding:27mm 13mm 0}.topo{position:absolute;left:0;right:0;top:0;height:19mm;background:#ffc91f;border-bottom:1.2mm solid #1d1420;display:flex;align-items:center;justify-content:space-between;padding:0 13mm;font:400 15pt Chango}.topo span{font:700 11pt 'Baloo 2'}
 .cols{display:flex;justify-content:space-between}.col{width:88mm}
 h2{font:400 14pt/1 Chango;color:#fff;border-radius:3mm;height:10.5mm;margin:1.5mm 0 3mm;padding:0 4mm;display:flex;align-items:center;justify-content:space-between}h2 small{font:700 10pt 'Baloo 2'}
-p{height:8.8mm;padding:.5mm 1mm 0;border-bottom:.25mm solid #e3d6ae;line-height:1.08;white-space:nowrap;overflow:hidden}p b{display:block;font-weight:800;font-size:11pt}p span{display:block;font-size:8.8pt;color:#51465a}
+p{height:8.6mm;padding:.5mm 1mm 0;border-bottom:.25mm solid #e3d6ae;line-height:1.08;white-space:nowrap;overflow:hidden}p b{display:block;font-weight:800;font-size:11pt}p span{display:block;font-size:8.8pt;color:#51465a}
 .tchau{text-align:center;padding-top:14mm}.tchau div{font:400 19pt/1.2 Chango;margin-top:5mm}.tchau .turma{margin:0}.tchau .turma img{height:19.5mm;margin:0}
 </style><body><section class="pg capa"><svg viewBox="0 0 210 297">${Array.from({ length: 18 }, (_, i) => { const a = (i * 20 * Math.PI) / 180, b = a + Math.PI / 18, r = 300; return `<path fill="#ffb300" d="M105 150L${105 + r * Math.cos(a)} ${150 + r * Math.sin(a)}L${105 + r * Math.cos(b)} ${150 + r * Math.sin(b)}Z"/>`; }).join('')}</svg>
 <div class="placa"><div><h1>Karaokê<small>da Família</small></h1></div></div><div class="turma">${turma.map((n) => `<img src="${img(n)}">`).join('')}</div>
 <div class="total">${musicas.length} músicas</div><span class="sub">Escolha a sua e solte a voz!</span><div class="selos">${generos.map(({ g }) => `<i style="background:${CORES[g] || '#1d1420'}">${esc(g)}</i>`).join('')}</div>
 <div class="link">cassianobrigido.github.io/karaoke-familia</div></section>
-${paginas.map((c, i) => `<section class="pg lista"><div class="topo">Karaokê da Família<span>Página ${i + 1} de ${paginas.length}</span></div><div class="cols">${c.map((x, k) => `<div class="col">${x.join('')}${i === paginas.length - 1 && ((k === 1 && !x.length) || (sobra > 60 && x === colunas[colunas.length - 1])) ? `<div class="tchau"><div class="turma">${turma.map((n) => `<img src="${img(n)}">`).join('')}</div><div>Agora é a<br>sua vez!</div></div>` : ''}</div>`).join('')}</div></section>`).join('')}</body></html>`;
+${paginas.map((c, i) => `<section class="pg lista"><div class="topo">Karaokê da Família<span>Página ${i + 1} de ${paginas.length}</span></div><div class="cols">${c.map((x, k) => `<div class="col">${x.join('')}${i === paginas.length - 1 && ((k === 1 && !x.length) || (sobra > 60 && c[1].length && x === colunas[colunas.length - 1])) ? `<div class="tchau"><div class="turma">${turma.map((n) => `<img src="${img(n)}">`).join('')}</div><div>Agora é a<br>sua vez!</div></div>` : ''}</div>`).join('')}</div></section>`).join('')}</body></html>`;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'karaoke-'));
 fs.writeFileSync(path.join(tmp, 'lista.html'), html);
 const saida = path.join(raiz, 'public/musicas-karaoke.pdf');

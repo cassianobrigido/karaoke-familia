@@ -41,7 +41,7 @@
 
   // ---------- utilidades ----------
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
-  function norm(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function norm(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/([a-z])\1+/g, '$1'); } // letras repetidas contam uma vez: "mila" acha "Milla"
   // Quem compete é uma pessoa ("carol") ou uma dupla ("carol+be").
   function pessoa(id) {
     var m = id.split('+').map(function (x) { return x === SECRETO.id ? SECRETO : PESSOAS.filter(function (p) { return p.id === x; })[0]; });
@@ -263,9 +263,10 @@
 
       function visiveis() {
         if (online) return online;
-        var q = norm(busca.trim());
+        var q = norm(busca).split(/[\s,]+/).filter(Boolean);
         return catalogo.filter(function (m) {
-          return q ? norm(m.titulo + ' ' + m.artista).indexOf(q) >= 0 : genero === 'Todas' || m.genero === genero;
+          var nome = norm(m.titulo + ' ' + m.artista);
+          return q.length ? q.every(function (x) { return nome.indexOf(x) >= 0; }) : genero === 'Todas' || m.genero === genero;
         });
       }
       function lista() {
