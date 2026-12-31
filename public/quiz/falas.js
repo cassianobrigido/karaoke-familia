@@ -39,6 +39,18 @@ QUIZ.falas = {
     'Passou perto... de outra pergunta!',
     'Calma, {nome}! Ninguém viu. Só a família toda.',
   ],
+  // competição: {nome} é quem joga agora, quem rouba ou quem venceu
+  disputaComeco: ['Que comece a briga! No bom sentido. {nome}, é com você!', 'Hoje alguém sai daqui sem sobremesa! {nome} abre os trabalhos!', 'Família unida até a primeira pergunta! Valendo, {nome}!'],
+  vez: ['Sua vez, {nome}!', '{nome}, chegou a sua hora de brilhar!', 'Passa o controle para {nome}!', 'Quero ver agora, {nome}!', '{nome}, sem pedir ajuda, hein?', 'Olhos na tela, {nome}!'],
+  rodada: ['Nova rodada! {nome} começa!', 'Subiu o nível! É com você, {nome}!', 'Vamos dificultar um pouquinho! Vai, {nome}!'],
+  rodadaFinal: ['Rodada final! Ainda dá para virar! Vai, {nome}!', 'É tudo ou nada, família! {nome} começa!'],
+  roubo: ['Errou! Olha a chance de roubar, {nome}!', 'Ih, passou longe! {nome}, quer esses pontos?', 'Essa sobrou! Aproveita, {nome}!', 'Vacilou, perdeu! É com você, {nome}!'],
+  roubou: ['Pega ladrão! {nome} levou os pontos!', 'Que roubo bonito, {nome}!', '{nome} não perdoa nem a família!', 'Roubou na cara dura! Boa, {nome}!'],
+  ninguem: ['Ninguém? Nem com ajuda? Ai, minha nossa!', 'Os dois erraram! Isso é que é família unida!', 'Nem um, nem outro! Vou fingir que não vi.', 'Roubou uma pergunta e não soube usar!'],
+  desempate: ['Empatou! Agora é no detalhe. Vai, {nome}!', 'Desempate! Sem tremer, {nome}!'],
+  vencedor: ['{nome} manda nessa família! Pelo menos até a revanche!', 'Vitória de {nome}! O controle da TV é seu por uma semana!', '{nome} passou o carro! Alguém pede revanche?'],
+  apertado: ['Foi por pouco! Mas {nome} levou essa! Revanche já!', 'Que sufoco! {nome} ganhou no apagar das luzes!'],
+  empate: ['Deu empate! {nome} dividem o trono. Vai ter que ter revanche!', 'Ninguém quis perder! {nome} vencem juntos!'],
   // encerramento, pela quantidade de acertos
   fim: {
     nada: ['{nome}, a cadeira nem esquentou! Volta aqui que essa não valeu!', 'Foi tão rápido que eu nem terminei meu café. Pede revanche!'],

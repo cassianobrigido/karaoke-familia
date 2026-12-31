@@ -13,6 +13,7 @@ Site estático (HTML, CSS e JS), sem backend. Tudo que vai ao ar está em `publi
 - **Busca livre no YouTube (opcional):** coloque uma chave da YouTube Data API v3 em `public/config.js`.
 - **Quiz da Família:** fica em `public/quiz/` e só divide com o karaokê o `estilo.css` e as imagens. Os dois se ligam pelo botão no canto superior direito do início.
   - Perguntas: `public/quiz/perguntas/`, um arquivo por tema, separadas por nível (uma por linha, com a resposta certa primeiro).
+  - Competição (2 a 8 pessoas): 5 ou 10 rodadas, uma pergunta por pessoa em cada. A rodada N vale N x 10 pontos e a última vale o dobro. Quem erra dá a chance de roubo, por metade dos pontos, a quem está mais atrás. Empate na liderança tem até 2 rodadas de desempate.
   - Falas do Reinaldo: `public/quiz/falas.js`. Desenho e poses: `reinaldo.js` e `quiz.css`.
   - Partida, recordes e perguntas já vistas ficam no `localStorage`, com o prefixo `quiz:`.
 - **Controle remoto:** setas, OK e Voltar.

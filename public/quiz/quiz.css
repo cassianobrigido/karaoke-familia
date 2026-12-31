@@ -103,6 +103,27 @@
 .alt.certa i, .alt.errada i { background: #fff; color: var(--tinta); }
 .passo { height: 6.2rem; margin-top: .9rem; } .passo > * { margin: 0; } .passo .bt { animation: chega .35s cubic-bezier(.2, 1.6, .4, 1); } .bt[hidden] { display: none; }
 
+/* ---------- Competição ---------- */
+.pessoas.oito { grid-template-columns: repeat(8, 1fr); } .pessoas.oito .pessoa b { font-size: 1.5rem; } .tela .pessoas + .visita { margin-top: 0; }
+.visitante { width: 11rem; height: 11rem; margin: auto; border-radius: 50%; border: .4rem solid var(--tinta); background: var(--creme); color: var(--tinta); display: flex; align-items: center; justify-content: center; font: 400 6rem/1 'Chango', sans-serif; }
+.pessoa .visitante { opacity: .55; } .pessoa.sim .visitante { opacity: 1; }
+.tema[disabled] { opacity: .4; cursor: default; transform: none; }
+.placar-vivo { display: flex; margin: 1.2rem -.4rem .8rem; }
+.ficha-j { position: relative; flex: 1 1 0; min-width: 0; margin: 0 .4rem; display: flex; align-items: center; background: var(--creme); border: .3rem solid var(--tinta); border-radius: 1.3rem; padding: .5rem .8rem; font-weight: 800; font-size: 1.5rem; transition: background .3s, transform .3s; }
+.ficha-j .cara { width: 3.2rem; height: 3.2rem; margin-right: .7rem; } .ficha-j span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ficha-j b { font: 400 2.1rem/1 'Chango', sans-serif; margin-left: .5rem; }
+.ficha-j.na-vez { background: var(--tinta); color: #fff; transform: scale(1.06); z-index: 1; } .ficha-j.na-vez b { color: var(--sol); }
+.ficha-j.ganhou { background: #0c7d6e; } .ficha-j em { position: absolute; right: .4rem; top: -2.2rem; font: 400 2rem/1 'Chango', sans-serif; color: #fff; background: #0c7d6e; border: .25rem solid var(--tinta); border-radius: 2rem; padding: .35rem .9rem; animation: chega .4s cubic-bezier(.2, 1.7, .4, 1); }
+.n5 .ficha-j, .n6 .ficha-j, .n7 .ficha-j, .n8 .ficha-j { flex-direction: column; padding: .4rem .3rem; font-size: 1.3rem; text-align: center; } .n5 .cara, .n6 .cara, .n7 .cara, .n8 .cara { display: none; } .n5 span, .n6 span, .n7 span, .n8 span { flex: none; width: 100%; } .n5 .ficha-j b, .n6 .ficha-j b, .n7 .ficha-j b, .n8 .ficha-j b { margin: .2rem 0 0; }
+.modos { margin-bottom: 1.2rem; }
+.andamento { height: 1rem; background: var(--creme); border: .25rem solid var(--tinta); border-radius: 1rem; overflow: hidden; margin-bottom: 1.1rem; flex-shrink: 0; } .andamento div { height: 100%; background: #12b5a0; transition: width .8s ease-out; }
+.roubo .cartao { background: #8a0c17; } .roubo .cartao h2 { font-size: 2.3rem; animation: bate .7s ease-in-out infinite; }
+.final-disputa .lado { width: 34rem; } .final-disputa .ficha { padding: 1.6rem 2rem; } .final-disputa .titulo { font-size: 3.6rem; }
+.final-disputa .podio { flex: 0 1 auto; margin-top: 1.4rem; } .final-disputa .degrau { width: 18.5rem; } .final-disputa .degrau img { height: 14.5rem; } .final-disputa .degrau.l1 img { height: 17rem; } .final-disputa .bloco { border-bottom: .3rem solid var(--tinta); } .bloco small { display: block; font-weight: 700; font-size: 1.25rem; }
+.final-disputa .visitante { margin-bottom: 1rem; }
+.resto-j { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 1rem; } .resto-j span { display: flex; align-items: center; font-weight: 700; font-size: 1.4rem; margin: .2rem 1rem; } .resto-j .cara { width: 2.8rem; height: 2.8rem; margin: 0 .5rem; } .resto-j b { margin-left: .6rem; font-family: 'Chango', sans-serif; font-weight: 400; }
+.tabelas { display: flex; flex: 1; align-items: flex-start; justify-content: center; margin: 1.5rem 0; } .tabelas .tabela { width: 44rem; margin: 0 1rem; } .tabelas .linha { padding: .3rem 0; } .tabelas .d { text-align: right; font-size: 1.3rem; }
+
 /* ---------- Encerramento ---------- */
 .encerra { height: 100vh; flex-direction: row; padding: 0; }
 .lado { position: relative; width: 40rem; flex-shrink: 0; border-right: .4rem solid var(--tinta); } .lado .estudio { height: 100%; } .lado .balao { position: absolute; left: 2rem; right: 2rem; bottom: 38.5rem; font-size: 1.9rem; }
@@ -150,5 +171,9 @@
   .encerra { height: auto; flex-direction: column; } .lado { width: 100%; border-right: 0; border-bottom: .4rem solid var(--tinta); background: var(--cortina); padding-top: 12px; } .lado .estudio { height: 280px; } .lado .rei { height: 270px; width: 236px; margin-left: -118px; } .lado .balao { position: relative; left: 0; right: 0; bottom: 0; margin: 0 12px 10px; z-index: 2; font-size: 17px; }
   .bancada { width: 150px; margin-left: -75px; height: 50px; } .bancada b { font-size: 21px; }
   .ficha { padding: 20px 14px; } .ficha .titulo { font-size: 32px; } .numeros div { width: 130px; font-size: 15px; } .numeros b { font-size: 48px; } .jogados { font-size: 16px; } .recado { font-size: 17px; }
+  .pessoas, .pessoas.sete, .pessoas.oito { grid-template-columns: repeat(3, minmax(0, 1fr)); } .pessoas .pessoa b, .pessoas.oito .pessoa b { font-size: 14px; } .n4 .ficha-j { flex-basis: 44%; } .visitante { width: 78px; height: 78px; font-size: 40px; }
+  .placar-vivo { flex-wrap: wrap; margin: 10px -3px 4px; } .ficha-j { flex: 1 1 29%; margin: 3px; font-size: 14px; padding: 4px 8px; } .ficha-j .cara { display: none; } .ficha-j b { font-size: 16px; } .ficha-j.na-vez { transform: none; } .ficha-j em { font-size: 15px; top: -14px; } .n7 .ficha-j, .n8 .ficha-j { flex-basis: 21%; } .disputa .quadro .quem { font-size: 16px; } .disputa #outra { display: none; }
+  .final-disputa .lado { width: 100%; } .final-disputa .titulo { font-size: 28px; } .final-disputa .degrau { width: 31%; } .final-disputa .degrau img, .final-disputa .degrau.l1 img { height: 110px; } .final-disputa .bloco { height: auto; padding: 6px 2px; } .final-disputa .bloco b { font-size: 14px; } .bloco span, .bloco small { font-size: 14px; } .resto-j span { font-size: 15px; }
+  .tabelas { flex-direction: column; } .tabelas .tabela { width: 100%; margin: 0 0 14px; }
   .modal > div { padding: 22px 16px 14px; } .modal h2 { font-size: 24px; } .modal p { font-size: 17px; }
 }
