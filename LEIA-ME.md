@@ -11,4 +11,8 @@ Site estático (HTML, CSS e JS), sem backend. Tudo que vai ao ar está em `publi
 - **Mais músicas:** edite a `LISTA` em `scripts/gerar-catalogo.js` e rode `node scripts/gerar-catalogo.js`.
 - **Lista em PDF:** botão "Lista em PDF" na tela de músicas. O arquivo `public/musicas-karaoke.pdf` é refeito junto com o catálogo; para refazer só ele, rode `node scripts/gerar-pdf.js`.
 - **Busca livre no YouTube (opcional):** coloque uma chave da YouTube Data API v3 em `public/config.js`.
+- **Quiz da Família:** fica em `public/quiz/` e só divide com o karaokê o `estilo.css` e as imagens. Os dois se ligam pelo botão no canto superior direito do início.
+  - Perguntas: `public/quiz/perguntas/`, um arquivo por tema, separadas por nível (uma por linha, com a resposta certa primeiro).
+  - Falas do Reinaldo: `public/quiz/falas.js`. Desenho e poses: `reinaldo.js` e `quiz.css`.
+  - Partida, recordes e perguntas já vistas ficam no `localStorage`, com o prefixo `quiz:`.
 - **Controle remoto:** setas, OK e Voltar.

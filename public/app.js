@@ -155,7 +155,7 @@
       app.innerHTML = '<section class="tela inicio"><div class="letreiro"><h1>Karaokê <small>da Família</small></h1></div>' +
         '<div class="turma' + (PESSOAS.length > 6 ? ' sete' : '') + '">' + PESSOAS.map(function (p) { return img(p); }).join('') + '</div>' +
         '<div class="fila">' + (continua ? '<button class="bt forte" id="cont" data-foco>Continuar competição</button>' : '') +
-        '<button class="bt ' + (continua ? '' : 'forte') + '" id="nova">Nova competição</button><button class="bt" id="rank">Ranking da família</button><button class="bt" id="reiniciar">Reiniciar tudo</button></div></section>';
+        '<button class="bt ' + (continua ? '' : 'forte') + '" id="nova">Nova competição</button><button class="bt" id="rank">Ranking da família</button><button class="bt" id="reiniciar">Reiniciar tudo</button></div><button class="bt troca" id="quiz">❓ Quiz</button></section>';
       if (!continua) el('#nova').setAttribute('data-foco', '');
       ao('#cont', function () { abrir(jogo.fase === 'nota' ? 'nota' : 'musica'); });
       // Toda competição nova começa em Individual, com as mesmas pessoas da última vez.
@@ -168,6 +168,7 @@
         depois(function () { certeza = false; b.textContent = 'Reiniciar tudo'; }, 5000);
       });
       ao('#rank', function () { abrir('ranking'); });
+      ao('#quiz', function () { location.href = 'quiz/'; });
     },
 
     preparo: function () {
